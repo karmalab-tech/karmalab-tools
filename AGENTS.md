@@ -149,6 +149,20 @@ HTML.
   this one starts from a source video. Callers should lazy-`import()` it (it
   pulls in mp4box) and fall back to realtime MediaRecorder capture when
   WebCodecs is missing.
+- `skills/` — self-contained agent skills, one folder per skill (`SKILL.md` +
+  whatever it runs, nothing imported from the rest of the repo, so a folder can
+  be copied out on its own). `skills/chatbox-clip/` renders Chat Box Studio clips
+  from a JSON spec: `render.mjs` drives a headless Chromium (Playwright) over
+  `renderer.html`, a **generated** single-file bundle of
+  `src/apps/chatBox/headless.js` with the typing sounds, icons and fonts inlined
+  (`yarn build:skill`, `scripts/build-chatbox-skill.mjs`). The spec's meaning —
+  defaults, clamps, the plan — is `src/apps/chatBox/spec.js`, pure and tested.
+  After changing the recorder, `scene.js`, `design.js`, `audio.js` or
+  `src/shared/videoEncode.js`, rebuild and commit `renderer.html`. Turning
+  another tool into a skill follows the same shape: a headless entry, a build
+  step, a folder under `skills/`. The skill's render path is verified by hand
+  in Chromium (clip rendered, length and codec read back with ffprobe, frames
+  looked at), not by tests.
 - `server/` — `index.js` (serves `dist/`, proxies Replicate), `proxy.js` (the
   proxy's request policy), `routes.js` (the route table).
 - `test/` Vitest suites · `docs/` a README screenshot · `Dockerfile` + `fly.toml`
