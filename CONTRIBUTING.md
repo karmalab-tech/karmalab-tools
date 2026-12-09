@@ -68,6 +68,17 @@ allowlist in `server/proxy.js` — say why in the PR.
 video) and is the subtlest code here. If you touch it, describe how you tested it
 by hand.
 
+## Deploying
+
+A `Dockerfile` (multi-stage: build, then run the server) and a `fly.toml` for
+[fly.io](https://fly.io) are included. `.github/workflows/deploy.yml` deploys on
+every push to `main`, using a `FLY_API_TOKEN` repo secret (`fly tokens create
+deploy`) and a `FLY_APP_NAME` repo secret, so the app name isn't committed. A fork
+needs its own app: `fly apps create`, then set both secrets. To deploy by hand:
+`fly deploy --app <name>`. Any host that runs a Node container works; the runtime
+needs no `node_modules`. `PORT` sets the port (`fly.toml` uses 8080). The proxy's
+limits are tuned with the `PROXY_*` variables documented in `server/proxy.js`.
+
 [AGENTS.md](AGENTS.md) has the architecture notes and the reasoning behind the
 layout, the proxy and the lint config. Security issues: see [SECURITY.md](SECURITY.md),
 not a public issue.
