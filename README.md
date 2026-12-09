@@ -112,6 +112,30 @@ it stopped (until those links expire).
   resolution and encoded in the browser (WebCodecs — Chrome or Edge). Not in the
   tools sidebar; it lives at its URL.
 
+## Skills
+
+Some tools are also packaged as **skills** for AI agents ([Claude Code](https://claude.com/claude-code)
+and anything else that reads a `SKILL.md`): a folder under [`skills/`](skills)
+that is fully self-contained, so an agent can use the tool without cloning this
+repo, running the app or holding an API key.
+
+| Skill                                 | What it does                                                                                                                             |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [`chatbox-clip`](skills/chatbox-clip) | The Chat Box Studio as a command: a JSON spec in, a video of a chat box being typed into (images dropping in, keyboard sound, send) out. |
+
+To install one, copy its folder into your skills directory — for a single skill,
+no clone needed:
+
+```bash
+npx degit karmalab-tech/karmalab-tools/skills/chatbox-clip ~/.claude/skills/chatbox-clip
+```
+
+(Or `.claude/skills/` inside a project to scope it to that project.) Each skill's
+`SKILL.md` says what it needs; `chatbox-clip` needs Node and `playwright`.
+The skills run the same code as the tools — the app's recorder is bundled into the
+skill by `yarn build:skill`, and the built file is committed, so rebuild and commit
+it after changing the recorder.
+
 ## Running it locally
 
 Needs **Node ≥ 18.11** (`.nvmrc` pins 20) and **yarn** — the lockfile is

@@ -87,6 +87,10 @@ export async function recordChatBox({
   // Decoded typing clips at AUDIO_SAMPLE_RATE (sequences.js), or none for a
   // silent recording. One is picked at random per burst of typing.
   clips = [],
+  // Which clip lands under which burst of typing. Math.random in the studio, so
+  // no two recordings sound alike; a seeded generator makes a re-render of the
+  // same spec byte-for-byte the same sound.
+  random = Math.random,
   plan,
   onProgress = () => {},
   shouldStop = () => false,
@@ -122,7 +126,7 @@ export async function recordChatBox({
 
   // The sound is arranged before anything is encoded, so a browser that cannot
   // encode audio is known about before the first frame.
-  const track = clips.length ? typingTrack(clips, plan, plan.totalMs) : null;
+  const track = clips.length ? typingTrack(clips, plan, plan.totalMs, random) : null;
 
   const bitrate = motionBitrate(width, height, plan.fps);
   const { encoding, audio } = await pickTracks(width, height, plan.fps, bitrate, !!track);

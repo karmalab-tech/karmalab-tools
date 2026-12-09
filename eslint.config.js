@@ -61,6 +61,17 @@ export default [
     },
   },
 
+  // Build scripts and the skills' Node scripts. A skill's render script also
+  // writes functions that run inside the headless page, so it sees `window`.
+  {
+    files: ['scripts/**/*.mjs', 'skills/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'module',
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
+
   // Config and tests.
   {
     files: ['*.js', 'test/**/*.js'],

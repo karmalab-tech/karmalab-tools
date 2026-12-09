@@ -27,6 +27,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "build:skill": "node scripts/build-chatbox-skill.mjs",
     "start": "node server/index.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

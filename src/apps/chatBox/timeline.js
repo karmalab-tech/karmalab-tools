@@ -57,7 +57,7 @@ export function clampSetting(raw, [min, max], fallback) {
 
 // Deterministic jitter. The same settings produce the same video, which is what
 // makes the typing rhythm testable and a re-render reproducible.
-function mulberry32(seed) {
+export function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
