@@ -32,7 +32,7 @@ ways to use it:
 
 ## 1. Use the hosted app
 
-Open the app, click **API keys** in the top bar and paste a token from
+Open [tools.karmalab.tech](https://tools.karmalab.tech), click **API keys** in the top bar and paste a token from
 [replicate.com/account/api-tokens](https://replicate.com/account/api-tokens).
 
 **You bring your own keys, and every generation is billed to your own Replicate
